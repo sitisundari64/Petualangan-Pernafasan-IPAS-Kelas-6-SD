@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Interaktif IPAS 6 – Sistem Pernapasan</title>
+<style>
+:root{--ink:#23304a;--muted:#5d6b85;--bg:#f4f7ff;--card:#fff;--pri:#5b4bd6;--teal:#0f8a7e;--coral:#d9534f;--sun:#ffcc4d;--ok:#18794e;--no:#b4302c;--line:#dde4f3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Trebuchet MS",Nunito,Verdana,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;overflow-wrap:break-word}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#4636b8,#6f55dc 55%,#0f8a7e);color:#fff;box-shadow:0 3px 12px #2d247033}
+.bar{max-width:1040px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;line-height:1.25}.brand small{display:block;font-weight:400;opacity:.9;font-size:12px}
+nav{max-width:1040px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px}
+nav button{white-space:nowrap;background:#ffffff26;color:#fff;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+nav button[aria-current=page]{background:var(--sun);color:#3a2b00;font-weight:700}
+.prog{height:7px;background:#ffffff40}.prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+main{max-width:1040px;margin:auto;padding:18px 16px 40px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.2;margin:.2em 0}h2{font-size:clamp(21px,4vw,27px);color:var(--pri);line-height:1.3}h3{margin:.2em 0 .5em;line-height:1.35}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;border:1px solid var(--line);box-shadow:0 5px 18px #34408c12}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.grid>.card{margin:0}
+.tile{border-top:7px solid var(--c,var(--pri))}
+.ico{font-size:34px;line-height:1.2}
+.btn{font:inherit;font-weight:700;border:2px solid var(--pri);background:var(--pri);color:#fff;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn.alt{background:#fff;color:var(--pri)}.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f29f05;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.hero{background:linear-gradient(135deg,#fff3cc,#e6fbf6 55%,#ece8ff);display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:center}
+.pill{display:inline-block;background:#ece9ff;color:#3d2fae;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin:2px}
+.tip{background:#fff7dc;border-left:6px solid var(--sun);border-radius:10px;padding:11px 15px;margin:14px 0}
+.note{background:#e8f1ff;border-left:6px solid #3b78d8;border-radius:10px;padding:11px 15px;margin:14px 0}
+.sum{background:#e5f8f1;border:2px dashed var(--teal);border-radius:14px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#ece9ff}
+svg{max-width:100%;height:auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0;list-style:none}
+.flow li{background:#fff;border:2px solid var(--pri);border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+.flow li:not(:last-child)::after{content:" ➜";color:var(--coral)}
+.anat{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:18px;align-items:start}
+.anat figure{margin:0;position:sticky;top:130px}figcaption{font-size:13px;color:var(--muted);text-align:center}
+.organ{cursor:pointer;scroll-margin-top:140px}.organ.sel{border:3px solid var(--coral);background:#fff6f4}
+.organ h3 button{all:unset;cursor:pointer}
+.organ h3 button:focus-visible{outline:3px solid #f29f05}
+.org{cursor:pointer;transition:filter .2s}.org.sel{filter:drop-shadow(0 0 5px #ffb000) brightness(1.08);stroke:#111;stroke-width:3}
+.num circle{fill:#23304a}.num text{fill:#fff;font:bold 12px sans-serif;text-anchor:middle}.num{pointer-events:none}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--pri);background:#f1efff}
+.opt input{margin-top:6px;transform:scale(1.2)}
+input[type=text],select{font:inherit;width:100%;max-width:420px;border:2px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:8px 0}
+.fb{border-radius:12px;padding:12px 15px;margin:12px 0}.fb.ok{background:#e2f6eb;border:2px solid var(--ok)}.fb.no{background:#fdecea;border:2px solid var(--no)}
+.lv{font-size:12px;border-radius:99px;padding:2px 10px;font-weight:700}.lv.Mudah{background:#d9f5e5;color:#11603c}.lv.Sedang{background:#fff0c2;color:#755300}.lv.Sulit{background:#ffdeda;color:#8f221e}
+.score{font-size:64px;font-weight:700;color:var(--pri);line-height:1.1}
+.warn{color:var(--no);font-weight:700}
+.wm{text-align:center;color:var(--muted);font-size:13px;padding:14px 16px 28px}
+.stamp{display:none;position:fixed;right:8px;bottom:6px;z-index:4;font-size:11px;background:#ffffffdd;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 8px;pointer-events:none;max-width:70vw}
+.printonly{display:none}
+@media(max-width:720px){.hero,.anat{grid-template-columns:1fr}.anat figure{position:static;max-width:300px;margin:auto}.match{grid-template-columns:1fr;gap:3px}main{padding:12px 12px 40px}.card{padding:14px}.score{font-size:52px}}
+@page{size:A4;margin:14mm 13mm 18mm;@bottom-right{content:"Copyright 2026 Siti Sundari, M.Pd.";font:8pt sans-serif;color:#5d6b85}}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:11pt;line-height:1.45}
+ header,.no-print,.wm{display:none!important}
+ main{padding:0;max-width:none}
+ .view{display:none!important}.view.print{display:block!important}
+ .printonly{display:block}
+ .card{box-shadow:none;margin:8px 0;padding:11px}
+ .card,.tip,.note,.sum,tr,figure{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ .view.print+.view.print{break-before:page}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}.grid>.card{margin:0}
+ .anat{display:block}.anat figure{position:static;width:62mm;margin:auto}
+ .organ.sel{border:1px solid var(--line);background:#fff}.org.sel{filter:none;stroke:none}
+ .hero{grid-template-columns:1.4fr 1fr}
+ body{font-size:10.5pt}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <div class="brand">🫁 Petualangan Pernapasan<small>IPAS Kelas VI SD/MI • Bab 2</small><small>Copyright 2026 Siti Sundari, M.Pd.</small></div>
+  <div style="font-size:13px;text-align:right">Progres <b id="pct">0%</b></div>
+ </div>
+ <nav id="nav" aria-label="Menu utama"></nav>
+ <div class="prog" role="progressbar" aria-label="Progres belajar" aria-valuemin="0" aria-valuemax="100" id="progbar"><i id="progi"></i></div>
+</header>
+<main>
+<!-- ===== BERANDA ===== -->
+<section class="view on" id="home">
+ <div class="card hero">
+  <div>
+   <span class="pill">Ilmu Pengetahuan Alam dan Sosial</span><span class="pill">Kelas VI SD/MI</span>
+   <h1>Tarik dan Embuskan</h1>
+   <p>Ke mana udara mengalir di dalam tubuhmu? Bagaimana kamu bisa menjaga paru-parumu tetap sehat? Ayo cari tahu!</p>
+   <div class="row no-print"><button class="btn" data-go="peta">🚀 Mulai Belajar</button></div>
+  </div>
+  <svg viewBox="0 0 240 220" role="img" aria-label="Ilustrasi sepasang paru-paru tersenyum di udara segar">
+   <circle cx="120" cy="110" r="104" fill="#fff"/>
+   <path d="M105 62c-35 4-65 55-63 105 2 28 25 20 45 10 17-8 21-14 20-45z" fill="#f58b92"/><path d="M135 62c35 4 65 55 63 105-2 28-25 20-45 10-17-8-21-14-20-45z" fill="#f58b92"/>
+   <path d="M120 28v70M120 90l-30 30M120 90l30 30" stroke="#5b4bd6" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <circle cx="78" cy="130" r="5" fill="#3a1d1d"/><circle cx="162" cy="130" r="5" fill="#3a1d1d"/><path d="M68 148q12 13 25 0M148 148q12 13 25 0" stroke="#3a1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M24 66q20-14 38 0t30 0M158 44q18-13 34 0t28 0" stroke="#3bb3c3" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M170 196q4-27 33-23-3 28-33 23zM66 197q-4-24-30-21 3 26 30 21z" fill="#43a860"/>
+  </svg>
+ </div>
+ <div class="grid" id="menu"></div>
+ <div class="card no-print"><h3>📈 Progres Belajarmu</h3><div id="checklist"></div><button class="btn alt" id="btnReset">Hapus progres</button> <span id="resetMsg" aria-live="polite"></span></div>
+</section>
+
+<!-- ===== PETA ===== -->
+<section class="view print" id="peta">
+ <div class="printonly"><small>Copyright 2026 Siti Sundari, M.Pd.</small><h1>Modul Belajar IPAS Kelas VI SD/MI<br>Bab 2: Tarik dan Embuskan</h1><p>Nama: ____________________ &nbsp; Kelas: ________</p></div>
+ <h2>🗺️ Peta Pembelajaran</h2>
+ <div class="card"><h3>🎯 Tujuan Pembelajaran</h3>
+  <p><b>Tujuan bab:</b> mengidentifikasi dan menjelaskan organ sistem pernapasan beserta prosesnya, lalu menggunakan informasi itu untuk merancang kegiatan yang tepat guna menjaga kesehatan organ pernapasan.</p>
+  <p>Setelah belajar, kamu dapat:</p>
+  <ol><li>mengurutkan organ pernapasan dan menjelaskan fungsinya;</li><li>menjelaskan inspirasi, ekspirasi, dan pertukaran gas;</li><li>mengenali udara bersih dan polutan;</li><li>menjelaskan faktor dan jenis gangguan pernapasan serta cara pencegahannya;</li><li>menjelaskan kapasitas paru-paru dan faktor yang memengaruhinya;</li><li>menilai pengaruh rokok, vape, olahraga, dan kebersihan rumah, lalu memilih kebiasaan sehat.</li></ol>
+  <span class="pill">alveoli</span><span class="pill">karbon dioksida</span><span class="pill">oksigen</span><span class="pill">paru-paru</span><span class="pill">pernapasan</span>
+ </div>
+ <div class="card"><h3>📋 Kisi-Kisi Materi dan Soal</h3><div class="tw"><table>
+  <thead><tr><th>No</th><th>Materi</th><th>Indikator: peserta didik dapat …</th><th>Subbab</th></tr></thead>
+  <tbody id="kisi"></tbody></table></div>
+  <p style="font-size:14px">Satu sesi uji berisi 20 soal: 8 mudah, 8 sedang, 4 sulit (A = 7 soal, B = 7 soal, C = 6 soal). Bentuk soal: pilihan ganda, benar-salah, menjodohkan, dan isian singkat. Soal dipilih acak dari bank soal, sehingga tidak semua indikator selalu muncul dalam satu sesi.</p>
+ </div>
+ <div class="card"><h3>🧭 Peta Konsep: Sistem Pernapasan Manusia</h3>
+  <p><b>Fungsi:</b> menyerap oksigen dan menyalurkannya ke seluruh tubuh, serta mengeluarkan karbon dioksida.</p>
+  <div class="grid">
+   <div class="card tile" style="--c:#5b4bd6"><b>Organ</b><br>Hidung, tenggorokan (laring, trakea), paru-paru (bronkus, bronkiolus, alveolus), dan otot diafragma</div>
+   <div class="card tile" style="--c:#d9534f"><b>Gangguan</b><br>Asma, influenza, pneumonia, tuberkulosis, ISPA</div>
+   <div class="card tile" style="--c:#e0a100"><b>Faktor yang memengaruhi</b><br>Infeksi mikroorganisme, kualitas lingkungan, genetik, gaya hidup</div>
+   <div class="card tile" style="--c:#0f8a7e"><b>Cara menjaga kesehatan</b><br>Olahraga, menjaga kebersihan lingkungan, gaya hidup sehat</div>
+  </div>
+ </div>
+ <div class="card no-print"><h3>🪜 Urutan Belajar</h3><ol class="flow"><li>A. Perjalanan udara</li><li>B. Udara bersih</li><li>C. Gaya hidup</li><li>Latihan terbimbing</li><li>Uji pemahaman</li></ol></div>
+ <div class="row no-print"><button class="btn" data-go="mA">Lanjut ke Materi A ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<!-- ===== MATERI A ===== -->
+<section class="view print" id="mA">
+ <h2>A. Begini Perjalanan Udara di Tubuhmu</h2>
+ <div class="card"><p>Kamu bernapas tanpa henti, bahkan saat tidur. Orang dewasa umumnya bernapas <b>12–20 kali per menit</b> saat beristirahat.</p>
+ <p>Udara yang kita hirup mengandung <b>oksigen</b>. Bernapas adalah kebutuhan dasar. Jika sel tubuh kekurangan oksigen, organ dapat rusak, terutama <b>otak</b>. Akibatnya bisa berupa pingsan, koma, bahkan kematian. Karena itu, <b>jangan pernah bermain menahan napas</b> atau menutup hidung dan mulut orang lain.</p>
+ <p><b>Alur udara masuk:</b></p><ol class="flow" aria-label="Alur udara"><li>Hidung</li><li>Faring (tekak)</li><li>Laring</li><li>Trakea</li><li>Bronkus</li><li>Bronkiolus</li><li>Alveolus</li></ol>
+ <p style="font-size:14px">Faring adalah bagian di belakang hidung dan mulut yang dilewati udara sebelum ke laring. Saat mengembuskan napas, udara bergerak ke arah sebaliknya. Diafragma tidak dilewati udara.</p></div>
+ <h3>🔎 Jelajahi Organ Pernapasan</h3>
+ <p class="no-print">Ketuk nomor organ pada gambar atau ketuk kartunya.</p>
+ <div class="anat">
+  <figure>
+  <svg viewBox="0 0 300 440" role="img" aria-label="Diagram sederhana sistem pernapasan dengan nomor 1 sampai 7">
+   <path d="M150 6c-37 0-58 23-58 55 0 21 9 35 23 44v22c-60 8-88 36-88 84l-7 224h260l-7-224c0-48-28-76-88-84v-22c14-9 23-23 23-44 0-32-21-55-58-55z" fill="#ffe3cc"/>
+   <path d="M136 175c-45 5-76 60-80 140-1 32 22 24 45 15 29-12 38-20 37-60z" fill="#f9b3b8"/><path d="M164 175c45 5 76 60 80 140 1 32-22 24-45 15-29-12-38-20-37-60z" fill="#f9b3b8"/>
+   <path d="M150 67V111" stroke="#e79a9a" stroke-width="13" fill="none"/>
+   <path class="org" data-o="0" d="M151 42q4 18 23 27-5 11-22 6l-3-22z" fill="#e0646f"/>
+   <rect class="org" data-o="1" x="139" y="108" width="22" height="27" rx="7" fill="#8d6cc9"/>
+   <rect class="org" data-o="2" x="143" y="136" width="14" height="75" rx="4" fill="#3b78d8"/><path d="M143 150h14M143 163h14M143 176h14M143 189h14" stroke="#fff" stroke-width="2"/>
+   <path class="org" data-o="3" d="M144 207l-32 32 8 8 30-27 30 27 8-8-32-32z" fill="#0f8a7e"/>
+   <g class="org" data-o="4"><rect x="75" y="238" width="55" height="62" fill="#fff" opacity="0.01"/><path d="M116 243l-26 13m26-13l-8 33m-6-26l-24 33m30-7l-17 22M184 243l26 13m-26-13l8 33m6-26l24 33m-30-7l17 22" stroke="#b3541e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+   <g class="org" data-o="5" fill="#d9534f"><circle cx="210" cy="298" r="8"/><circle cx="222" cy="292" r="8"/><circle cx="222" cy="306" r="8"/><circle cx="196" cy="296" r="7"/><circle cx="91" cy="305" r="7"/></g>
+   <path class="org" data-o="6" d="M47 360q103-60 206 0l-4 18q-99-52-198 0z" fill="#b7791f"/>
+   <g class="num"><circle cx="192" cy="58" r="11"/><text x="192" y="62">1</text><circle cx="180" cy="119" r="11"/><text x="180" y="123">2</text><circle cx="177" cy="165" r="11"/><text x="177" y="169">3</text><circle cx="150" cy="243" r="11"/><text x="150" y="247">4</text><circle cx="71" cy="263" r="11"/><text x="71" y="267">5</text><circle cx="241" cy="299" r="11"/><text x="241" y="303">6</text><circle cx="150" cy="366" r="11"/><text x="150" y="370">7</text></g>
+  </svg>
+  <figcaption>Gambar penyederhanaan, bukan ukuran sebenarnya. Alveoli aslinya sangat kecil dan berjumlah sangat banyak. Diafragma adalah otot, bukan saluran udara.</figcaption>
+  </figure>
+  <div id="organs"></div>
+ </div>
+ <h3 style="margin-top:20px">↕️ Inspirasi dan Ekspirasi</h3>
+ <div class="card"><svg viewBox="0 0 440 215" role="img" aria-label="Inspirasi: diafragma turun, rongga dada membesar, udara masuk. Ekspirasi: diafragma naik rileks, rongga dada mengecil, udara keluar." style="width:100%;max-width:640px;display:block;margin:auto">
+  <g font-size="14" font-weight="bold" fill="#23304a" text-anchor="middle"><text x="110" y="18">Inspirasi: udara MASUK</text><text x="330" y="18">Ekspirasi: udara KELUAR</text></g>
+  <path d="M110 28v40m-9-11l9 11 9-11" stroke="#18794e" stroke-width="5" fill="none"/><path d="M330 68V28m-9 11l9-11 9 11" stroke="#d9534f" stroke-width="5" fill="none"/>
+  <path d="M102 72c-38 2-58 45-56 95q28 14 56-8zM118 72c38 2 58 45 56 95q-28 14-56-8z" fill="#f58b92"/>
+  <path d="M322 82c-28 2-42 30-41 62q20 10 41-5zM338 82c28 2 42 30 41 62q-20 10-41-5z" fill="#f58b92"/>
+  <path d="M38 178q72 12 144 0" stroke="#b7791f" stroke-width="9" fill="none"/><path d="M268 168q62-48 124 0" stroke="#b7791f" stroke-width="9" fill="none"/>
+  <g font-size="12" fill="#23304a" text-anchor="middle"><text x="110" y="202">Diafragma berkontraksi, turun</text><text x="330" y="202">Diafragma rileks, naik</text></g>
+ </svg>
+  <div class="tw"><table><tr><th>Bagian</th><th>Inspirasi (menarik napas)</th><th>Ekspirasi (mengembuskan napas)</th></tr>
+  <tr><td>Otot diafragma</td><td>Berkontraksi, bergerak ke bawah</td><td>Rileks, kembali ke posisi semula</td></tr><tr><td>Otot antartulang rusuk</td><td>Berkontraksi, rusuk terangkat</td><td>Mengendur, rusuk turun</td></tr><tr><td>Rongga dada</td><td>Membesar</td><td>Mengecil</td></tr><tr><td>Udara dan paru-paru</td><td>Udara masuk, paru-paru mengembang</td><td>Udara keluar, paru-paru mengempis</td></tr></table></div>
+  <p>Tabel ini menggambarkan pernapasan saat tubuh tenang. <b>Uap air</b> juga keluar bersama napas. Karena itu, kaca bisa berembun saat kamu mengembuskan napas di dekatnya.</p></div>
+ <div class="card hero"><div><h3>🔄 Tiga Tahap dan Pertukaran Gas</h3><ol><li><b>Menarik napas:</b> udara masuk lewat hidung menuju paru-paru. Kotoran disaring di sepanjang hidung, trakea, dan bronkus.</li><li><b>Pertukaran gas di alveoli:</b> oksigen (O₂) menembus dinding alveolus masuk ke darah. Sel darah merah membawanya ke seluruh tubuh. Karbon dioksida (CO₂) berpindah dari darah ke alveolus.</li><li><b>Mengembuskan napas:</b> karbon dioksida dikeluarkan lewat hidung atau mulut.</li></ol><p>Sel tubuh memakai oksigen untuk menghasilkan <b>energi</b>. Udara yang diembuskan tidak hanya berisi CO₂. Udara itu masih mengandung gas lain, termasuk oksigen.</p></div>
+  <svg viewBox="0 0 240 220" role="img" aria-label="Pertukaran gas: oksigen dari alveolus ke darah, karbon dioksida dari darah ke alveolus"><circle cx="98" cy="90" r="72" fill="#dff1ff" stroke="#3b78d8" stroke-width="5"/><text x="90" y="55" font-size="15" font-weight="bold" text-anchor="middle" fill="#23304a">Alveolus</text><path d="M12 178q85 22 130-18t88-98" stroke="#e88b86" stroke-width="34" fill="none"/><g fill="#b4302c"><circle cx="55" cy="184" r="8"/><circle cx="116" cy="178" r="8"/><circle cx="187" cy="120" r="8"/></g><path d="M85 100v55m-8-11l8 11 8-11" stroke="#18794e" stroke-width="5" fill="none"/><text x="52" y="125" font-size="15" font-weight="bold" fill="#18794e">O₂</text><path d="M167 135l-35-38m1 15l-1-15 15 1" stroke="#5b4bd6" stroke-width="5" fill="none"/><text x="127" y="86" font-size="15" font-weight="bold" fill="#5b4bd6">CO₂</text><text x="125" y="212" font-size="13" fill="#23304a">Pembuluh darah</text></svg>
+ </div>
+ <div class="card"><h3>🧫 Istilah Penting</h3><div class="tw"><table><tr><th>Istilah</th><th>Arti</th></tr><tr><td>Inspirasi</td><td>Proses menarik napas.</td></tr><tr><td>Ekspirasi</td><td>Proses mengembuskan napas.</td></tr><tr><td>Alveolus (jamak: alveoli)</td><td>Kantong udara kecil tempat pertukaran gas.</td></tr><tr><td>Epiglotis</td><td>Katup yang menutup jalan napas saat menelan agar kita tidak tersedak.</td></tr><tr><td>Kontraksi / relaksasi</td><td>Otot menegang dan bekerja / otot mengendur.</td></tr></table></div></div>
+ <div class="tip"><b>🏠 Dalam keseharian:</b> jangan berbicara atau tertawa saat mulut penuh makanan, agar tidak tersedak.</div>
+ <div class="card"><h3>👀 Coba Amati: Gerak Saat Bernapas</h3><ol><li>Berpasanganlah. Satu anak bernapas, satu anak mengamati.</li><li>Tarik napas lewat hidung, lalu embuskan perlahan lewat mulut. Ulangi beberapa kali dengan nyaman. Berhenti jika pusing.</li><li>Amati gerak hidung, dada, dan perut. Catat keadaan sebelum, saat menarik, dan saat mengembuskan napas.</li><li>Bergantian, lalu bandingkan hasilnya.</li></ol></div>
+ <div class="card hero"><div><h3>🎈 Coba Rancang: Model Paru-Paru</h3><p>Kerjakan berkelompok dengan pendampingan orang dewasa. <b>Menggunting botol dilakukan orang dewasa.</b> Jangan ikut jika alergi lateks. Gunakan sedotan bersih.</p><p><b>Bahan:</b> botol bening ±1,5 L, 2 sedotan, 2 balon kecil, 1 balon besar, karet gelang, selotip, plastisin, gunting.</p><ol><li>Satukan 2 sedotan dengan selotip membentuk huruf Y terbalik.</li><li>Ikat balon kecil di kedua ujung bawah sedotan.</li><li>Potong kira-kira separuh bagian bawah botol dan lubangi tutupnya seukuran sedotan.</li><li>Pasang sedotan lewat tutup botol. Tutup celah dengan plastisin.</li><li>Gunting balon besar, rentangkan menutupi bawah botol, lalu ikat dengan karet.</li><li>Tiup sedotan dan amati. Lalu tarik balon bawah, lepaskan, dan amati lagi. Ceritakan hubungannya dengan napasmu.</li></ol><p><b>Petunjuk:</b> balon kecil meniru paru-paru, balon bawah meniru diafragma. Saat balon bawah ditarik, balon kecil mengembang.</p></div>
+  <svg viewBox="0 0 200 240" role="img" aria-label="Model paru-paru: botol, sedotan bercabang, dua balon kecil, dan balon penutup bawah"><path d="M82 40h36v22q42 14 42 48v88H40v-88q0-34 42-48z" fill="#e8f6ff" stroke="#3b78d8" stroke-width="4"/><path d="M100 14v92l-27 24M100 106l27 24" stroke="#d9534f" stroke-width="7" fill="none"/><ellipse cx="70" cy="150" rx="20" ry="28" fill="#f58b92"/><ellipse cx="130" cy="150" rx="20" ry="28" fill="#f58b92"/><path d="M40 198q60 38 120 0" stroke="#e0a100" stroke-width="9" fill="none"/><text x="100" y="234" font-size="14" text-anchor="middle" fill="#23304a">Balon bawah = diafragma</text></svg>
+ </div>
+ <div class="sum"><b>📝 Rangkuman A:</b> Udara berjalan dari hidung → faring → laring → trakea → bronkus → bronkiolus → alveolus. Saat inspirasi, diafragma berkontraksi dan rongga dada membesar. Saat ekspirasi tenang, diafragma rileks dan rongga dada mengecil. O₂ dan CO₂ bertukar di alveoli.</div>
+ <div class="row no-print"><button class="btn" data-done="mA">✅ Saya sudah mempelajari A</button><button class="btn alt" data-go="home">🏠 Menu utama</button><button class="btn alt" data-go="mB">Materi B ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<!-- ===== MATERI B ===== -->
+<section class="view print" id="mB">
+ <h2>B. Bersih Udaranya, Sehat Tubuhnya</h2>
+ <div class="card"><p>Teknologi memudahkan hidup, tetapi industri dan transportasi juga dapat menurunkan kualitas udara. <b>Udara bersih</b> aman dihirup dan tidak mengandung zat berbahaya. <b>Polutan</b> adalah zat pencemar, ibarat kotoran yang sering tak terlihat.</p>
+ <p>Hidung menyaring udara, tetapi kemampuannya <b>terbatas</b>. Makin buruk udaranya, makin tinggi risiko gangguan pernapasan, apalagi jika terus-menerus terpapar.</p></div>
+ <h3>🌫️ Contoh Polutan dan Sumbernya</h3>
+ <div class="grid">
+  <div class="card tile" style="--c:#8a7a63"><div class="ico">🌪️</div><b>Debu sangat kecil</b><br>Partikel halus di udara.</div>
+  <div class="card tile" style="--c:#d9534f"><div class="ico">🚗</div><b>Asap kendaraan</b><br>Antara lain karbon monoksida dan nitrogen dioksida.</div>
+  <div class="card tile" style="--c:#5b4bd6"><div class="ico">🏭</div><b>Pabrik dan pembakaran</b><br>Dapat mencemari udara dengan asap dan gas seperti sulfur dioksida.</div>
+  <div class="card tile" style="--c:#e0a100"><div class="ico">☀️</div><b>Ozon dekat permukaan tanah</b><br>Terbentuk dari reaksi zat pencemar dengan bantuan sinar Matahari. Dapat mengiritasi saluran napas.</div>
+ </div>
+ <div class="card tile" style="--c:#d9534f;margin-top:14px"><h3>🔥 Jangan Membakar Sampah</h3><p>Asap, serpihan plastik, jelaga, dan baunya dapat menyebabkan iritasi mata dan hidung, batuk, sakit kepala, bahkan sulit bernapas. Kelola sampah dengan cara lain, misalnya memilah, membuat kompos dari daun, atau menyerahkannya kepada petugas.</p></div>
+ <h3>🧩 Faktor Gangguan Pernapasan</h3>
+ <div class="grid">
+  <div class="card tile" style="--c:#0f8a7e"><b>🦠 Mikroorganisme</b><br>Infeksi virus, bakteri, atau jamur.</div>
+  <div class="card tile" style="--c:#3b78d8"><b>🏙️ Lingkungan</b><br>Polusi dapat memicu ISPA, iritasi hidung, dan sesak napas.</div>
+  <div class="card tile" style="--c:#8d6cc9"><b>🧬 Genetik</b><br>Faktor keturunan, contohnya berperan pada asma.</div>
+  <div class="card tile" style="--c:#ef7f45"><b>🚬 Gaya hidup</b><br>Merokok, vape, dan kurang olahraga meningkatkan risiko.</div>
+ </div>
+ <h3 style="margin-top:20px">🩺 Kenali Gangguan Pernapasan</h3>
+ <div class="grid">
+  <div class="card tile" style="--c:#ef7f45"><h3>Influenza</h3><p><b>Penyebab:</b> virus, mudah menular, antara lain lewat percikan dari batuk atau bersin.</p><p><b>Gejala yang mungkin:</b> lelah, demam, batuk, pilek, sakit tenggorokan, kadang sakit kepala atau nyeri otot.</p></div>
+  <div class="card tile" style="--c:#d9534f"><h3>Tuberkulosis (TB)</h3><p><b>Penyebab:</b> bakteri <i>Mycobacterium tuberculosis</i>. Menular lewat udara saat penderita TB aktif batuk, bersin, atau meludah. Dapat menyerang paru dan bagian tubuh lain.</p><p><b>Gejala yang mungkin:</b> batuk lama (bisa berdarah), nyeri dada, sesak, lelah, lesu, demam, keringat malam, nafsu makan hilang, berat badan turun.</p><p><b>TB dapat disembuhkan</b> bila obat dari tenaga kesehatan diminum sampai tuntas.</p></div>
+  <div class="card tile" style="--c:#5b4bd6"><h3>Pneumonia</h3><p>Infeksi atau peradangan pada <b>alveoli</b>. Penyebabnya sering bakteri, dapat juga virus atau jamur.</p><p><b>Gejala:</b> demam, batuk, pilek, disertai sesak napas.</p></div>
+  <div class="card tile" style="--c:#0f8a7e"><h3>Asma</h3><p>Peradangan dan penyempitan atau penyumbatan saluran napas. Faktor genetik dapat berperan. Pemicunya bisa debu, udara dingin, atau hewan berbulu, dan berbeda tiap orang.</p><p><b>Tanda:</b> sesak, bisa disertai <b>mengi</b>, yaitu bunyi bernada tinggi, terutama saat mengembuskan napas. Asma <b>tidak menular</b>.</p></div>
+  <div class="card tile" style="--c:#3b78d8"><h3>ISPA</h3><p><b>Infeksi Saluran Pernapasan Akut.</b> Penyebab infeksinya kuman. Polusi asap pabrik, kendaraan, atau sampah dapat memicu atau meningkatkan risiko gangguan ini.</p></div>
+ </div>
+ <div class="tip"><b>🚨 Segera cari bantuan orang dewasa</b> jika ada yang sulit bernapas, bibirnya kebiruan, atau sulit berbicara karena sesak. Orang dengan asma perlu memakai obat sesuai rencana dari dokter. Jangan mendiagnosis atau memberi obat sendiri.</div>
+ <div class="card"><h3>🛡️ Cara Mengurangi Risiko</h3><ul><li>Tutup mulut dan hidung dengan tisu atau lipatan siku saat batuk atau bersin.</li><li>Cuci tangan pakai sabun.</li><li>Gunakan masker saat sakit atau sesuai anjuran. Beristirahatlah jika sakit.</li><li>Hindari asap dan pemicu yang kamu ketahui. Kurangi kegiatan di luar saat polusi tinggi.</li><li>Periksakan diri jika batuk berlangsung lama atau keluhan memburuk.</li><li>Jangan mengejek atau menjauhi teman yang sakit. Bantu ia mendapat pertolongan sambil menjaga kebersihan.</li></ul></div>
+ <div class="card"><h3>😷 Pengayaan: COVID-19</h3><p>COVID-19 adalah penyakit menular pada sistem pernapasan akibat virus Corona. Penularannya terutama lewat percikan dan partikel halus di udara, serta dapat lewat kontak. Gejalanya dari ringan seperti flu sampai gangguan napas berat yang bisa menyebabkan kematian.</p><p>Pencegahan menurut buku: masker saat beraktivitas di luar rumah pada masa penularan, cuci tangan, isolasi jika terkonfirmasi positif, makan bergizi, dan vaksinasi. Ikuti anjuran kesehatan yang terbaru. Vaksin melatih sistem kekebalan dan membantu melindungi dari sakit berat, tetapi tidak menjamin kita pasti tidak tertular.</p></div>
+ <div class="card"><h3>🔍 Selidiki Lingkunganmu</h3><p>Bersama orang dewasa, catat lokasi, peristiwa yang ditemukan, dan kemungkinan dampaknya pada pernapasan. Buat poster atau infografik berisi usulan perbaikan, tunjukkan kepada guru, lalu usulkan kepada ketua RT. Jangan mendekati asap.</p></div>
+ <div class="card"><h3>🕯️ Pengamatan Asap Lilin (Demonstrasi Guru)</h3><p><b>Hanya dilakukan guru atau orang tua. Murid mengamati dari jarak aman.</b> Gunakan alas tahan api dan sediakan air, di ruang berventilasi, jauh dari bahan mudah terbakar. Murid yang punya asma tidak ikut di dekatnya.</p><p>Orang dewasa menjepit kapas dengan pinset logam, paling dekat 10 cm dari api, selama paling lama sekitar 10 menit sambil terus diawasi. Hentikan jika kapas terlalu panas. Amati perubahan warnanya.</p><p>Diskusikan: apa yang berubah, mengapa, dan apa kemiripannya dengan paparan asap? Ingat, ini hanya <b>perumpamaan</b>. Kapas bukan paru-paru dan asap lilin tidak sama dengan asap rokok.</p></div>
+ <div class="sum"><b>📝 Rangkuman B:</b> Polutan menurunkan kualitas udara. Gangguan pernapasan dipengaruhi mikroorganisme, lingkungan, genetik, dan gaya hidup. Kenali influenza, tuberkulosis, pneumonia, asma, dan ISPA, serta cegah risikonya.</div>
+ <div class="row no-print"><button class="btn" data-done="mB">✅ Saya sudah mempelajari B</button><button class="btn alt" data-go="home">🏠 Menu utama</button><button class="btn alt" data-go="mC">Materi C ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<!-- ===== MATERI C ===== -->
+<section class="view print" id="mC">
+ <h2>C. Gaya Hidupmu Cermin Kesehatan Ragamu</h2>
+ <div class="card hero"><div><h3>🎈 Kapasitas Paru-Paru</h3><p>Gaya hidup terus berubah dan tren cepat menyebar. Pilihlah yang baik bagi kesehatan.</p><p><b>Kapasitas paru-paru</b> adalah kemampuan paru-paru menampung udara. Bayangkan balon: besarnya saat mengembang menggambarkan banyaknya udara yang ditampung.</p><p><b>Faktor yang memengaruhi:</b> usia, jenis kelamin, kondisi kesehatan, dan aktivitas fisik. Buku menjelaskan bahwa aktivitas fisik teratur melatih otot pernapasan, menambah elastisitas, dan meningkatkan kapasitas paru-paru.</p></div>
+  <svg viewBox="0 0 260 190" role="img" aria-label="Dua balon berbeda ukuran sebagai perumpamaan kapasitas"><ellipse cx="65" cy="95" rx="55" ry="48" fill="#8fc7f5"/><ellipse cx="190" cy="75" rx="62" ry="67" fill="#f58b92"/><path d="M65 143q-12 18 4 38M190 142q14 20-3 40" stroke="#5d6b85" stroke-width="3" fill="none"/><g font-size="13" text-anchor="middle" fill="#23304a" font-weight="bold"><text x="65" y="99">Lebih sedikit</text><text x="190" y="79">Lebih banyak</text></g></svg>
+ </div>
+ <div class="note"><b>Catatan untuk guru:</b> menurut American Lung Association, olahraga membuat jantung dan paru-paru lebih kuat serta tubuh lebih efisien memperoleh oksigen. Pada orang sehat, manfaat ini tidak selalu berarti ukuran atau volume paru-paru bertambah.</div>
+ <h3>🏃 Olahraga: Sahabat Pernapasan</h3>
+ <div class="card"><p>Joging, berenang, bersepeda, dan yoga dapat melatih kebugaran dan pernapasan. Tubuh menjadi lebih baik dalam menggunakan oksigen. Komunitas olahraga adalah contoh tren positif.</p><p><b>Aman berolahraga:</b> mulai bertahap, minum cukup, dan berhenti jika sesak berat, nyeri dada, atau pusing. Pilih tempat berudara bersih. Saat polusi tinggi, berolahragalah di dalam ruangan atau tunda. Bersepeda di jalan perlu helm, rute aman, dan pendampingan orang dewasa. Anak dengan asma mengikuti saran dokter.</p></div>
+ <h3>🚭 Rokok dan Vape</h3>
+ <div class="card"><p><b>Jangan pernah mencoba rokok, vape, atau pod.</b> Semuanya berbahaya. Nikotin dapat menyebabkan <b>adiksi</b> (ketergantungan).</p>
+  <div class="tw"><table><tr><th>Hal</th><th>Rokok</th><th>Vape / rokok elektronik</th></tr><tr><td>Cara kerja</td><td>Tembakau dibakar, menghasilkan asap</td><td>Cairan dipanaskan, menghasilkan aerosol (sering disebut “uap”)</td></tr><tr><td>Zat berbahaya</td><td>Antara lain nikotin, tar, dan karbon monoksida</td><td>Umumnya nikotin, dan dapat mengandung zat beracun lain, termasuk penyebab kanker</td></tr><tr><td>Risiko bagi orang sekitar</td><td>Asap terhirup perokok pasif</td><td>Aerosol juga dapat terhirup orang sekitar</td></tr></table></div>
+  <p>Aerosol vape <b>bukan uap air biasa</b>. Menurut buku, rokok dan vape dapat berkaitan dengan iritasi, gangguan jantung dan paru, gangguan pada janin, serta kanker. Rokok dapat menyebabkan antara lain <b>bronkitis, laringitis, dan kanker paru</b>.</p>
+  <p><b>Perokok pasif</b> tidak merokok, tetapi menghirup asap orang lain. Ia dapat mengalami batuk dan sesak, serta risiko penyakit jantung meningkat. Anak dan ibu hamil juga dapat terdampak.</p>
+  <p><b>Jika ditawari:</b> katakan “Tidak, terima kasih”, menjauh, dan ceritakan kepada orang dewasa tepercaya. Jika orang di dekatmu merokok, menjauhlah dengan sopan.</p>
+  <p style="font-size:13px">Penjelasan vape disesuaikan dengan WHO, “Tobacco: E-cigarettes” (who.int).</p></div>
+ <div class="tip"><b>📊 Data:</b> Survei Kesehatan Indonesia 2023 (Kemenkes) memperkirakan ada sekitar <b>70 juta perokok aktif</b>. Sebanyak <b>7,4% dari perokok itu</b> berusia 10–18 tahun.</div>
+ <h3>🏡 Rumah Sehat untuk Bernapas</h3>
+ <div class="grid">
+  <div class="card tile" style="--c:#3b78d8"><div class="ico">💧</div><b>Cegah lembap</b><br>Tempat lembap dan kurang sinar Matahari disukai jamur dan bakteri, termasuk membantu kuman penyakit bertahan.</div>
+  <div class="card tile" style="--c:#8a7a63"><div class="ico">🧹</div><b>Kurangi debu</b><br>Debu dapat memicu asma atau alergi. Bersihkan dengan lap lembap. Penderita asma sebaiknya tidak terpapar debunya.</div>
+  <div class="card tile" style="--c:#e0a100"><div class="ico">🪟</div><b>Cahaya dan udara</b><br>Biarkan sinar Matahari masuk dan alirkan udara. Saat udara luar sangat tercemar, kurangi udara luar masuk.</div>
+  <div class="card tile" style="--c:#0f8a7e"><div class="ico">🚭</div><b>Bebas asap</b><br>Tidak ada rokok, vape, dan pembakaran sampah. Jaga sanitasi rumah.</div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>📣 Proyek: Selidiki dan Kampanyekan</h3><ol><li>Selama sepekan, amati kegiatan di rumah dan sekolah yang dapat mengganggu pernapasan. Jangan mendekati sumber asap.</li><li>Catat frekuensinya dengan turus. Tentukan <b>modus</b>, yaitu kegiatan yang paling sering terjadi.</li><li>Catat dampak yang mungkin. Jangan membuka data kesehatan teman tanpa izin.</li><li>Buat kampanye menjaga pernapasan: poster, komik, lagu, atau video.</li></ol></div>
+ <div class="sum"><b>📝 Rangkuman C:</b> Berolahraga dengan aman, menjauhi rokok dan vape, serta menjaga rumah bersih, tidak lembap, dan berudara baik membantu menjaga sistem pernapasan.</div>
+ <div class="card"><h3>💭 Refleksiku</h3><p>Ke mana udara mengalir di tubuhku? ______________________</p><p>Satu kebiasaan yang akan aku lakukan agar paru-paru sehat: ______________________</p><p>Bagian yang masih ingin aku pelajari: ______________________</p></div>
+ <div class="row no-print"><button class="btn" data-done="mC">✅ Saya sudah mempelajari C</button><button class="btn alt" data-go="home">🏠 Menu utama</button><button class="btn alt" data-go="latihan">Ke Latihan ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<section class="view" id="latihan"><h2>🧩 Latihan Terbimbing</h2><div id="latBox"></div></section>
+<section class="view" id="uji"><h2>🏆 Uji Pemahaman</h2><div id="ujiBox"></div></section>
+</main>
+<footer class="wm">Copyright 2026 Siti Sundari, M.Pd.<br>Disusun dari buku IPAS SD/MI Kelas VI, Edisi Revisi 2025 (Kemendikdasmen), Bab 2. Ilustrasi dan soal dibuat baru. Bukan pengganti nasihat dokter.</footer>
+<div class="stamp">Copyright 2026 Siti Sundari, M.Pd.</div>
+<script>
+"use strict";
+/* ===== DATA MATERI ===== */
+const KISI = [
+ ["Organ dan alur pernapasan","mengurutkan jalur udara","A"],
+ ["Fungsi organ","menjelaskan fungsi organ pernapasan","A"],
+ ["Proses pernapasan","menjelaskan inspirasi, ekspirasi, dan pertukaran gas","A"],
+ ["Udara dan polutan","mengenali udara bersih, polutan, dan sumbernya","B"],
+ ["Gangguan pernapasan","mengenali penyebab, ciri, dan faktor gangguan","B"],
+ ["Pencegahan","memilih tindakan untuk mengurangi risiko gangguan","B"],
+ ["Kapasitas paru-paru","menjelaskan pengertian dan faktor yang memengaruhi","C"],
+ ["Rokok dan vape","menilai bahayanya bagi perokok aktif dan pasif","C"],
+ ["Gaya hidup dan rumah sehat","memilih kebiasaan olahraga dan kebersihan yang tepat","C"]];
+const ORGANS = [
+ ["Hidung","Pintu masuk dan keluar udara. Bulu hidung menyaring kotoran. Selaput lendir menghangatkan dan melembapkan udara."],
+ ["Laring (pangkal tenggorokan)","Menghubungkan faring dengan trakea. Di sini ada pita suara untuk menghasilkan suara. Epiglotis membantu mencegah tersedak."],
+ ["Trakea (batang tenggorokan)","Saluran berbentuk tabung yang mengalirkan udara menuju bronkus dan sebaliknya."],
+ ["Bronkus","Cabang trakea yang mengalirkan udara ke paru-paru kiri dan kanan."],
+ ["Bronkiolus","Anak cabang bronkus di dalam paru-paru, mirip ranting pohon. Mengalirkan udara ke alveolus."],
+ ["Alveolus (alveoli)","Kantong udara kecil di paru-paru. Tempat pertukaran oksigen dan karbon dioksida."],
+ ["Diafragma","Otot di bawah paru-paru dan jantung yang memisahkan rongga dada dan perut. Kontraksi dan relaksasinya membantu udara masuk dan keluar."]];
+
+/* ===== BANK SOAL: s=subbab, l=level, k=indikator. t: pg | bs | isi | jodoh ===== */
+const pg=(s,l,k,q,o,e)=>({t:"pg",s,l,k,q,o,a:o[0],e});           // opsi pertama = kunci (diacak saat tampil)
+const bs=(s,l,k,q,a,e)=>({t:"bs",s,l,k,q,o:["Benar","Salah"],a:a?"Benar":"Salah",e});
+const isi=(s,l,k,q,acc,e)=>({t:"isi",s,l,k,q,acc,a:acc[0],e});
+const jo=(s,l,k,q,pairs,e)=>({t:"jodoh",s,l,k,q,pairs,e});
+const M="Mudah",S="Sedang",H="Sulit";
+const BANK=[
+ // A
+ pg("A",M,2,"Bagian di rongga hidung yang membantu menyaring kotoran dari udara adalah …",["bulu hidung","pita suara","diafragma","alveolus"],"Bulu hidung menyaring kotoran."),
+ isi("A",M,1,"Kantong udara kecil tempat pertukaran gas disebut …",["alveolus","alveoli"],"Namanya alveolus, jamaknya alveoli."),
+ bs("A",M,3,"Saat inspirasi, rongga dada membesar.",true,"Rongga dada membesar sehingga udara masuk."),
+ pg("A",M,2,"Pita suara terdapat pada …",["laring","bronkiolus","alveolus","diafragma"],"Pita suara ada di laring."),
+ isi("A",M,3,"Proses mengembuskan napas disebut …",["ekspirasi"],"Mengembuskan napas disebut ekspirasi."),
+ pg("A",S,1,"Urutan jalur udara yang benar adalah …",["trakea → bronkus → bronkiolus → alveolus","bronkus → trakea → alveolus → bronkiolus","trakea → alveolus → bronkus → bronkiolus","bronkiolus → bronkus → trakea → alveolus"],"Salurannya bercabang makin kecil hingga alveolus."),
+ jo("A",S,2,"Jodohkan organ dengan fungsi atau perannya.",[["Hidung","Menyaring dan melembapkan udara"],["Trakea","Menyalurkan udara menuju bronkus"],["Alveolus","Tempat pertukaran gas"],["Diafragma","Otot yang membantu gerak pernapasan"]],"Setiap bagian punya peran."),
+ pg("A",S,3,"Saat pertukaran gas di alveolus, oksigen berpindah …",["dari alveolus ke darah","dari darah ke alveolus","dari lambung ke alveolus","dari diafragma ke hidung"],"Oksigen masuk ke darah, sedangkan karbon dioksida ke alveolus."),
+ bs("A",S,3,"Saat ekspirasi tenang, diafragma berkontraksi dan bergerak ke bawah.",false,"Saat ekspirasi tenang, diafragma rileks dan kembali naik."),
+ pg("A",S,2,"Fungsi epiglotis adalah …",["membantu mencegah makanan masuk ke jalan napas","menukar oksigen dengan karbon dioksida","menyaring debu dengan bulu","memisahkan rongga dada dan perut"],"Epiglotis melindungi jalan napas saat menelan."),
+ pg("A",H,3,"Pada model paru-paru dari botol, balon bawah ditarik. Peristiwa yang meniru inspirasi adalah …",["ruang dalam botol membesar dan balon kecil mengembang","ruang dalam botol mengecil dan balon kecil mengempis","balon bawah menghasilkan oksigen","sedotan berubah menjadi alveolus"],"Menarik balon bawah meniru diafragma turun. Ruang membesar sehingga udara masuk ke balon kecil."),
+ pg("A",H,3,"Jika sebagian alveolus terisi cairan akibat radang, proses yang paling langsung terganggu adalah …",["pertukaran oksigen dan karbon dioksida","pembentukan suara","penyaringan oleh bulu hidung","penutupan oleh epiglotis"],"Alveolus adalah tempat pertukaran gas."),
+ // B
+ pg("B",M,4,"Zat pencemar di udara disebut …",["polutan","alveoli","epiglotis","nutrisi"],"Zat pencemar disebut polutan."),
+ bs("B",M,4,"Hidung dapat menyaring semua polutan tanpa batas.",false,"Kemampuan saringan hidung terbatas."),
+ pg("B",M,5,"Penyakit yang disebabkan virus dan mudah menular adalah …",["influenza","asma","tersedak","kelelahan otot"],"Influenza disebabkan virus."),
+ isi("B",M,5,"Bunyi napas bernada tinggi yang dapat muncul pada asma disebut …",["mengi","wheezing"],"Bunyinya disebut mengi."),
+ pg("B",M,6,"Tindakan yang tepat saat bersin adalah …",["menutup hidung dan mulut dengan tisu atau lipatan siku","bersin ke arah teman","menutup dengan telapak tangan lalu menyentuh benda","berdekatan dengan banyak orang"],"Cara itu mengurangi penyebaran percikan."),
+ jo("B",S,5,"Jodohkan gangguan dengan keterangannya.",[["Influenza","Disebabkan virus dan mudah menular"],["Tuberkulosis","Disebabkan bakteri Mycobacterium tuberculosis"],["Pneumonia","Radang atau infeksi pada alveolus"],["Asma","Saluran napas meradang dan menyempit, bisa disertai mengi"]],"Kenali penyebab dan bagian yang terganggu."),
+ pg("B",S,4,"Kondisi yang paling mungkin menurunkan kualitas udara adalah …",["warga membakar sampah plastik","warga memilah sampah","anak menyiram tanaman","keluarga berjalan kaki"],"Pembakaran sampah menghasilkan asap dan jelaga."),
+ bs("B",S,5,"Asma menular melalui berjabat tangan.",false,"Asma tidak menular."),
+ pg("B",S,6,"Cara yang paling tepat agar tuberkulosis dapat sembuh adalah …",["berobat ke tenaga kesehatan dan minum obat sampai tuntas","berhenti minum obat begitu batuk berkurang","memakai obat milik tetangga","menunggu tanpa pemeriksaan"],"Obat harus diminum sampai tuntas sesuai petunjuk."),
+ pg("B",H,6,"Di dekat rumah Tono, warga rutin membakar daun dan sampah. Tono sering batuk. Rencana terbaik adalah …",["menjauhi asap, memberi tahu orang dewasa, memeriksakan keluhan, dan mengusulkan pengelolaan sampah tanpa dibakar","membakar sampah lebih dekat jendela agar cepat habis","hanya memakai parfum untuk menutupi bau","memberi Tono obat sisa milik orang lain"],"Rencana itu melindungi Tono dan mengatasi sumber asap."),
+ pg("B",H,5,"Maya sesak dan mengi setiap kali terpapar banyak debu. Kesimpulan yang paling hati-hati adalah …",["debu mungkin menjadi pemicu, dan Maya perlu diperiksa dokter","Maya pasti tuberkulosis","gangguannya pasti menular lewat debu","pemeriksaan tidak diperlukan karena penyebabnya sudah pasti"],"Pola itu memberi petunjuk, tetapi diagnosis dilakukan tenaga kesehatan."),
+ pg("B",H,6,"Sekolah ingin mengurangi paparan asap kendaraan di gerbang. Usulan paling tepat adalah …",["meminta penjemput mematikan mesin saat menunggu dan mengatur area tunggu murid jauh dari kendaraan","menyuruh murid menunggu di dekat knalpot","menyalakan semua mesin agar cepat siap","membakar sampah di dekat gerbang"],"Mengurangi sumber asap dan menjauhkan murid akan mengurangi paparan."),
+ // C
+ pg("C",M,7,"Kemampuan paru-paru menampung udara disebut …",["kapasitas paru-paru","pencernaan","ekspirasi","detoksifikasi"],"Itu pengertian kapasitas paru-paru."),
+ pg("C",M,9,"Contoh gaya hidup yang baik bagi pernapasan adalah …",["berolahraga teratur di tempat berudara bersih","mencoba vape bersama teman","duduk dekat asap rokok","membiarkan rumah lembap"],"Olahraga teratur melatih pernapasan."),
+ isi("C",M,8,"Orang yang tidak merokok tetapi menghirup asap rokok disebut perokok …",["pasif","perokok pasif"],"Ia disebut perokok pasif."),
+ bs("C",M,8,"Vape aman karena uapnya hanya uap air.",false,"Aerosol vape dapat mengandung nikotin dan zat beracun lain."),
+ pg("C",S,7,"Menurut materi, faktor yang memengaruhi kapasitas paru-paru adalah …",["usia, jenis kelamin, kondisi kesehatan, dan aktivitas fisik","warna baju dan nama","merek tas dan tinggi meja","warna rumah dan hari lahir"],"Faktor tubuh dan aktivitas memengaruhinya."),
+ jo("C",S,9,"Jodohkan masalah dengan tindakan yang tepat.",[["Ruangan lembap","Memperbaiki aliran udara dan sumber lembap"],["Meja berdebu","Membersihkannya dengan lap lembap"],["Tumpukan daun","Mengomposkan, bukan membakar"],["Polusi luar sedang tinggi","Menunda olahraga luar atau berpindah ke dalam"]],"Pilih tindakan sesuai sumber masalah."),
+ pg("C",S,8,"Teman mengajakmu mencoba vape beraroma buah. Jawaban terbaik adalah …",["menolak, menjauh, dan memberi tahu orang dewasa tepercaya","mencoba satu kali karena aromanya enak","mencobanya di tempat tersembunyi","menyuruh teman lain mencoba lebih dulu"],"Aroma tidak membuat vape aman."),
+ bs("C",S,9,"Rumah yang lembap dan kurang sinar Matahari dapat mendukung pertumbuhan mikroorganisme.",true,"Kelembapan disukai jamur dan bakteri."),
+ pg("C",H,9,"Saat pulang sekolah jalan macet dan penuh asap. Dani ingin tetap bersepeda. Pilihan terbaik adalah …",["memilih rute atau waktu yang lebih sepi dan bersih bersama orang dewasa, serta menunda bila polusi tinggi","mengayuh sekuat-kuatnya di belakang knalpot","menahan napas sepanjang jalan","melepas helm agar lebih lega"],"Kurangi paparan polusi sambil tetap memperhatikan keselamatan."),
+ pg("C",H,9,"Aga merancang rumah di tepi pantai. Rancangan yang paling mendukung pernapasan sehat adalah …",["ada jendela dan ventilasi, cahaya masuk, kelembapan terkendali, mudah dibersihkan, dan bebas asap","semua ruangan tertutup rapat sepanjang waktu","tempat membakar sampah berada di samping kamar","karpet lembap dibiarkan di ruang gelap"],"Rumah sehat memperhatikan udara, cahaya, kelembapan, kebersihan, dan asap."),
+];
+const QUOTA={A:{Mudah:3,Sedang:3,Sulit:1},B:{Mudah:3,Sedang:2,Sulit:2},C:{Mudah:2,Sedang:3,Sulit:1}};
+
+/* ===== LATIHAN TERBIMBING: 3 tahap ===== */
+const h=(q,hint)=>Object.assign(q,{hint});
+const LAT=[
+ {n:"Tahap 1 · Jejak Udara",d:"Ikuti jalur dan proses pernapasan.",q:[
+  h(isi("A",M,1,"Alur: laring → … → bronkus. Isi bagian yang kosong.",["trakea","batang tenggorokan"],"Udara dari laring masuk ke trakea."),"Nama lainnya batang tenggorokan."),
+  h(pg("A",S,3,"Dada membesar dan udara masuk. Peristiwa ini disebut …",["inspirasi","ekspirasi"],"Udara masuk saat inspirasi."),"Perhatikan arah udara."),
+  h(jo("A",H,3,"Pasangkan peristiwa dengan keterangannya.",[["Oksigen","Berpindah dari alveolus ke darah"],["Karbon dioksida","Berpindah dari darah ke alveolus"],["Diafragma saat inspirasi","Berkontraksi dan turun"]],"Gas bertukar di alveolus, dan diafragma membantu gerak napas."),"Ingat gambar pertukaran gas.")]},
+ {n:"Tahap 2 · Penjaga Udara",d:"Kenali polusi dan gangguan pernapasan.",q:[
+  h(pg("B",M,4,"Manakah sumber polutan?",["Asap kendaraan","Air minum bersih","Daun yang masih di pohon"],"Asap kendaraan mengandung zat pencemar."),"Cari yang mengeluarkan asap."),
+  h(isi("B",S,5,"Infeksi atau radang pada alveoli disebut …",["pneumonia"],"Itu disebut pneumonia."),"Nama penyakitnya diawali huruf p."),
+  h(pg("B",H,6,"Temanmu tiba-tiba sulit bernapas dan sulit berbicara. Apa yang harus kamu lakukan?",["Segera panggil orang dewasa untuk meminta pertolongan","Menunggu sampai jam pulang","Memberinya obat milik teman lain"],"Sesak berat adalah keadaan darurat."),"Pikirkan siapa yang dapat menolong secepatnya.")]},
+ {n:"Tahap 3 · Pahlawan Hidup Sehat",d:"Pilih gaya hidup yang tepat.",q:[
+  h(bs("C",M,8,"Menjauhi asap rokok membantu melindungi pernapasan.",true,"Asap rokok juga berbahaya bagi perokok pasif."),"Ingat apa yang terjadi pada perokok pasif."),
+  h(pg("C",S,9,"Karpet di kamar sering lembap. Tindakan yang tepat adalah …",["mengeringkannya, mencari sumber lembap, dan memperbaiki aliran udara","menutup semua jendela selamanya","menyemprot parfum saja"],"Atasi kelembapan dan sumbernya. Karpet berjamur perlu ditangani orang dewasa."),"Pilih tindakan yang mengatasi penyebabnya."),
+  h(pg("C",H,9,"Kelasmu membuat kampanye “Napas Sehat”. Program yang paling lengkap adalah …",["sekolah bebas asap, tidak membakar sampah, kelas bersih berventilasi, dan aktivitas fisik rutin yang aman","membagikan masker sekali, tetapi sampah tetap dibakar","membuat poster saja tanpa mengubah kebiasaan"],"Program lengkap mengurangi sumber masalah dan membangun kebiasaan baik."),"Pilih yang mencakup udara, kebersihan, dan kebiasaan.")]}];
+
+/* ===== UTILITAS ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffleNew(a,prev){let r=shuffle(a),n=0;while(a.length>1&&JSON.stringify(r)===prev&&n++<20)r=shuffle(a);return r}
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+
+/* ===== NAVIGASI & PROGRES ===== */
+const PAGES=[["home","🏠 Menu Utama"],["peta","🗺️ Peta"],["mA","🫁 Materi A"],["mB","🌤️ Materi B"],["mC","🏃 Materi C"],["latihan","🧩 Latihan"],["uji","🏆 Uji"]];
+const STEPS=[["peta","Membuka peta pembelajaran"],["mA","Mempelajari Materi A"],["mB","Mempelajari Materi B"],["mC","Mempelajari Materi C"],["lat0","Latihan tahap 1"],["lat1","Latihan tahap 2"],["lat2","Latihan tahap 3"],["uji","Menyelesaikan uji pemahaman"]];
+const KEY="ipas6-bab2-";
+let done=store.get(KEY+"done",{}); if(typeof done!=="object"||!done)done={};
+function mark(id){done[id]=true;store.set(KEY+"done",done);progress()}
+function progress(){
+ const p=Math.round(STEPS.filter(s=>done[s[0]]).length/STEPS.length*100);
+ $("#pct").textContent=p+"%";$("#progi").style.width=p+"%";$("#progbar").setAttribute("aria-valuenow",p);
+ $("#checklist").innerHTML=STEPS.map(s=>`<div>${done[s[0]]?"✅":"⬜"} ${s[1]}</div>`).join("")+"<br>";
+ $$("[data-done]").forEach(b=>{if(done[b.dataset.done]){b.textContent="✔️ Sudah ditandai selesai";b.disabled=true}else{b.textContent="✅ Saya sudah mempelajari "+b.dataset.done.slice(1);b.disabled=false}});
+}
+function go(id){
+ if(!PAGES.some(p=>p[0]===id))id="home";
+ $$(".view").forEach(v=>v.classList.toggle("on",v.id===id));
+ $$("#nav button").forEach(b=>b.dataset.go===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ const nb=$(`#nav [data-go="${id}"]`),n=$("#nav");n.scrollLeft=nb.offsetLeft-n.clientWidth/2+nb.clientWidth/2;
+ if(id==="peta")mark("peta");
+ window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ===== KOMPONEN SOAL (dipakai latihan & uji) ===== */
+function prepare(q){ // acak opsi
+ const c=Object.assign({},q);
+ if(q.t==="pg")c.opts=shuffle(q.o); if(q.t==="bs")c.opts=q.o;
+ if(q.t==="jodoh"){c.left=shuffle(q.pairs);c.right=shuffle(q.pairs.map(p=>p[1]))}
+ return c;
+}
+function inputs(q,id,val){
+ if(q.t==="pg"||q.t==="bs")return q.opts.map(o=>`<label class="opt"><input type="radio" name="${id}" value="${esc(o)}" ${val===o?"checked":""}><span>${esc(o)}</span></label>`).join("");
+ if(q.t==="isi")return `<input type="text" name="${id}" aria-label="Jawaban isian" placeholder="Ketik jawabanmu" autocomplete="off" value="${esc(val||"")}">`;
+ return q.left.map((p,i)=>`<div class="match"><b>${esc(p[0])}</b><select name="${id}-${i}" aria-label="Pasangan untuk ${esc(p[0])}"><option value="">— pilih pasangan —</option>${q.right.map(r=>`<option ${val&&val[i]===r?"selected":""}>${esc(r)}</option>`).join("")}</select></div>`).join("");
+}
+function readAns(q,id,root){
+ if(q.t==="pg"||q.t==="bs"){const e=$(`input[name="${id}"]:checked`,root);return e?e.value:""}
+ if(q.t==="isi")return $(`input[name="${id}"]`,root).value.trim();
+ return q.left.map((_,i)=>$(`select[name="${id}-${i}"]`,root).value);
+}
+const filled=(q,a)=>q.t==="jodoh"?!!a&&a.every(Boolean):!!a;
+function correct(q,a){
+ if(!a)return false;
+ if(q.t==="isi")return q.acc.some(x=>norm(x)===norm(a));
+ if(q.t==="jodoh")return q.left.every((p,i)=>a[i]===p[1]);
+ return a===q.a;
+}
+const keyText=q=>q.t==="jodoh"?q.left.map(p=>p[0]+" → "+p[1]).join("; "):q.a;
+const ansText=(q,a)=>q.t==="jodoh"?q.left.map((p,i)=>p[0]+" → "+((a&&a[i])||"(kosong)")).join("; "):(a||"(tidak dijawab)");
+const TYPE={pg:"Pilihan ganda",bs:"Benar atau salah",isi:"Isian singkat",jodoh:"Menjodohkan"};
+
+/* ===== LATIHAN ===== */
+let L=null;
+function latMenu(){
+ L=null;
+ $("#latBox").innerHTML=`<div class="note"><b>Petunjuk:</b> pilih tahap (disarankan berurutan). Jawab satu per satu, gunakan petunjuk bila perlu, lalu tekan <b>Periksa jawaban</b>. Pembahasan muncul setelah kamu menjawab.</div><div class="grid">${LAT.map((s,i)=>`<div class="card tile" style="--c:${["#5b4bd6","#0f8a7e","#d9534f"][i]}"><h3>${s.n} ${done["lat"+i]?"✅":""}</h3><p>${s.d}</p><button class="btn" data-lat="${i}">Mulai tahap ${i+1}</button></div>`).join("")}</div><div class="row"><button class="btn alt" data-go="home">🏠 Menu utama</button></div>`;
+}
+const prevLat={};
+function latStart(i){ // urutan soal diacak setiap sesi
+ const ids=LAT[i].q.map((_,n)=>n),order=shuffleNew(ids,prevLat[i]);prevLat[i]=JSON.stringify(order);
+ L={s:i,list:order.map(n=>prepare(LAT[i].q[n])),i:0,score:0,checked:false};latShow();
+}
+function latShow(){
+ const q=L.list[L.i];L.checked=false;
+ $("#latBox").innerHTML=`<div class="card" id="latCard"><span class="pill">${LAT[L.s].n}</span> <span class="pill">Soal ${L.i+1} dari ${L.list.length}</span> <span class="pill">${TYPE[q.t]}</span><h3>${esc(q.q)}</h3>${inputs(q,"lat")}<div id="hint" class="tip" hidden>💡 ${esc(q.hint)}</div><div id="latFb" aria-live="polite"></div><div class="row"><button class="btn alt" id="bHint">💡 Petunjuk</button><button class="btn" id="bCheck">Periksa jawaban</button><button class="btn" id="bNext" hidden>${L.i+1<L.list.length?"Soal berikutnya ➜":"Lihat hasil tahap"}</button><button class="btn alt" id="bBack">↩ Daftar tahap</button></div></div>`;
+ $("#bHint").onclick=()=>$("#hint").hidden=false;$("#bBack").onclick=latMenu;
+ $("#bCheck").onclick=()=>{
+  const a=readAns(q,"lat",$("#latCard"));
+  if(!filled(q,a)){$("#latFb").innerHTML=`<p class="warn">Lengkapi jawabanmu dulu, ya.</p>`;return}
+  const ok=correct(q,a);if(ok)L.score++;L.checked=true;
+  $$("#latCard input,#latCard select").forEach(e=>e.disabled=true);$("#bCheck").hidden=true;$("#bNext").hidden=false;
+  $("#latFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"🎉 Tepat! Kerja bagus.":"🌱 Belum tepat. Kesalahan membantu kita belajar."}</b><br><b>Jawaban:</b> ${esc(keyText(q))}<br><b>Pembahasan:</b> ${esc(q.e)}</div>`;
+ };
+ $("#bNext").onclick=()=>{if(++L.i<L.list.length)latShow();else latEnd()};
+}
+function latEnd(){
+ const s=L.s,n=L.list.length,sc=L.score;mark("lat"+s);
+ const msg=sc===n?"Luar biasa! Semua jawabanmu tepat.":sc>=2?"Bagus! Baca lagi pembahasan soal yang belum tepat.":"Tetap semangat! Pelajari lagi materinya, lalu ulangi.";
+ $("#latBox").innerHTML=`<div class="card" style="text-align:center"><div class="ico">🌟</div><h3>${LAT[s].n} selesai</h3><div class="score">${sc}/${n}</div><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn" data-lat="${s}">🔁 Ulangi tahap</button>${s<2?`<button class="btn" data-lat="${s+1}">Tahap berikutnya ➜</button>`:`<button class="btn" data-go="uji">Ke Uji Pemahaman ➜</button>`}<button class="btn alt" id="bList">Daftar tahap</button><button class="btn alt" data-go="m${"ABC"[s]}">📖 Baca materi</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div></div>`;
+ $("#bList").onclick=latMenu;
+}
+
+/* ===== UJI PEMAHAMAN ===== */
+let U=null,prevUji="";
+function ujiIntro(){
+ U=null;
+ $("#ujiBox").innerHTML=`<div class="card"><h3>Siap menguji pemahamanmu?</h3><ul><li>20 soal acak: 8 mudah, 8 sedang, 4 sulit.</li><li>Setiap soal bernilai sama (5 poin). Soal menjodohkan benar jika semua pasangannya tepat.</li><li>Untuk isian singkat, periksa ejaanmu.</li><li>Kunci dan pembahasan muncul setelah dikumpulkan. Tidak ada batas waktu.</li><li>Jangan memuat ulang halaman saat mengerjakan, karena jawaban akan hilang.</li></ul><label for="nama"><b>Nama kamu</b> (boleh dikosongkan)</label><br><input type="text" id="nama" maxlength="50"><div class="row"><button class="btn" id="bStart">▶️ Mulai uji</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div></div>`;
+ $("#bStart").onclick=()=>ujiStart($("#nama").value.trim());
+}
+function pickSet(){
+ let set=[];
+ for(const s in QUOTA)for(const l in QUOTA[s])set.push(...shuffle(BANK.filter(q=>q.s===s&&q.l===l)).slice(0,QUOTA[s][l]));
+ return set;
+}
+function ujiStart(nama){
+ let set=shuffle(pickSet());let sig=JSON.stringify(set.map(q=>q.q));
+ while(sig===prevUji){set=shuffle(set);sig=JSON.stringify(set.map(q=>q.q))}
+ prevUji=sig;
+ U={nama,list:set.map(prepare),ans:[],i:0,confirm:false};ujiShow();window.scrollTo(0,0);
+}
+function save(){U.ans[U.i]=readAns(U.list[U.i],"u",$("#ujiCard"))}
+function ujiShow(){
+ const q=U.list[U.i],N=U.list.length;
+ $("#ujiBox").innerHTML=`<div class="card" id="ujiCard"><span class="pill">Soal ${U.i+1} dari ${N}</span> <span class="lv ${q.l}">${q.l}</span> <span class="pill">${TYPE[q.t]}</span><h3>${esc(q.q)}</h3>${inputs(q,"u",U.ans[U.i])}<div class="row"><button class="btn alt" id="uPrev" ${U.i?"":"disabled"}>← Sebelumnya</button>${U.i<N-1?`<button class="btn" id="uNext">Berikutnya →</button>`:""}<button class="btn ${U.i<N-1?"alt":""}" id="uSend">📨 Kumpulkan</button></div><div id="uMsg" aria-live="polite"></div></div><div class="card"><b>Lompat ke soal</b> (✓ = sudah dijawab)<div class="row" id="uMap"></div><button class="btn alt" id="uQuit">Batalkan sesi</button> <button class="btn alt" data-go="home">🏠 Menu utama</button></div>`;
+ const map=()=>{$("#uMap").innerHTML=U.list.map((x,n)=>`<button class="btn ${n===U.i?"":"alt"}" data-n="${n}" style="min-width:58px;padding:6px">${n+1}${filled(x,U.ans[n])?" ✓":""}</button>`).join("");$$("#uMap button").forEach(b=>b.onclick=()=>{save();U.i=+b.dataset.n;U.confirm=false;ujiShow()})};
+ map();
+ const upd=()=>{save();U.confirm=false;$("#uMsg").innerHTML="";map()};
+ $("#ujiCard").addEventListener("input",upd);$("#ujiCard").addEventListener("change",upd);
+ $("#uPrev").onclick=()=>{save();U.i--;U.confirm=false;ujiShow()};
+ if($("#uNext"))$("#uNext").onclick=()=>{save();U.i++;U.confirm=false;ujiShow()};
+ $("#uSend").onclick=()=>{save();const kosong=U.list.filter((x,n)=>!filled(x,U.ans[n])).length;
+  if(!U.confirm){U.confirm=true;$("#uMsg").innerHTML=`<p class="${kosong?"warn":""}">${kosong?`Masih ada ${kosong} soal belum lengkap (akan dihitung salah).`:"Semua soal sudah dijawab."} Tekan <b>Kumpulkan</b> sekali lagi untuk yakin.</p>`;return}
+  ujiResult()};
+ $("#uQuit").onclick=ujiIntro;
+}
+function grade(list,ans){const marks=list.map((q,i)=>correct(q,ans[i]));const benar=marks.filter(Boolean).length;return{marks,benar,salah:list.length-benar,nilai:Math.round(benar/list.length*100)}}
+function ujiResult(){
+ const r=grade(U.list,U.ans);mark("uji");
+ const fb=r.nilai>=85?["🏆","Hebat! Pemahamanmu sangat baik. Coba jelaskan lagi materinya kepada temanmu."]:r.nilai>=70?["🎉","Bagus! Pelajari kembali soal yang belum tepat agar makin mantap."]:r.nilai>=50?["💪","Kamu sudah berusaha. Baca lagi materi yang masih lemah, lalu coba kembali."]:["🌱","Tidak apa-apa, belajar itu bertahap. Ulangi materi dan latihan bersama teman atau guru."];
+ const NAMA={A:"A. Perjalanan udara",B:"B. Udara bersih",C:"C. Gaya hidup"};
+ const per=["A","B","C"].map(s=>{const idx=U.list.map((q,i)=>q.s===s?i:-1).filter(i=>i>=0),b=idx.filter(i=>r.marks[i]).length;return`<tr><td>${NAMA[s]}</td><td>${b} dari ${idx.length}</td><td>${b/idx.length>=.7?"Sudah baik 👍":`Pelajari lagi <button class="btn alt" data-go="m${s}">Buka materi</button>`}</td></tr>`}).join("");
+ $("#ujiBox").innerHTML=`<div class="card" style="text-align:center" id="hasil"><div class="ico">${fb[0]}</div>${U.nama?`<h3>${esc(U.nama)}</h3>`:""}<div>Nilai akhir</div><div class="score" id="nilai">${r.nilai}</div><p><span class="pill">✅ Benar: <b id="nBenar">${r.benar}</b></span> <span class="pill">❌ Salah/kosong: <b id="nSalah">${r.salah}</b></span></p><p>${fb[1]}</p></div><div class="card"><h3>Hasil per subbab</h3><div class="tw"><table><tr><th>Subbab</th><th>Benar</th><th>Saran</th></tr>${per}</table></div></div><div class="row"><button class="btn" id="uAgain">🔁 Ulangi dengan soal acak</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div><h3>🔑 Kunci Jawaban dan Pembahasan</h3>${U.list.map((q,i)=>`<div class="card review"><span class="lv ${q.l}">${q.l}</span> <span class="pill">Indikator ${q.k}</span><p><b>${i+1}. ${esc(q.q)}</b></p><div class="fb ${r.marks[i]?"ok":"no"}">${r.marks[i]?"✅ Benar":"❌ Belum tepat"}<br><b>Jawabanmu:</b> ${esc(ansText(q,U.ans[i]))}<br><b>Kunci:</b> ${esc(keyText(q))}<br><b>Pembahasan:</b> ${esc(q.e)}</div></div>`).join("")}<div class="row"><button class="btn" id="uAgain2">🔁 Ulangi uji</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div>`;
+ const nama=U.nama;$("#uAgain").onclick=$("#uAgain2").onclick=()=>ujiStart(nama);window.scrollTo(0,0);
+}
+
+/* ===== INISIALISASI ===== */
+$("#nav").innerHTML=PAGES.map(p=>`<button data-go="${p[0]}">${p[1]}</button>`).join("");
+$("#menu").innerHTML=[["peta","🗺️","Peta Pembelajaran","Tujuan, kisi-kisi, dan peta konsep"],["mA","🫁","Materi A","Perjalanan udara di tubuhmu"],["mB","🌤️","Materi B","Udara bersih dan gangguan pernapasan"],["mC","🏃","Materi C","Gaya hidup dan kesehatan"],["latihan","🧩","Latihan Terbimbing","3 tahap dengan petunjuk"],["uji","🏆","Uji Pemahaman","20 soal acak, nilai otomatis"]].map((m,i)=>`<div class="card tile no-print" style="--c:${["#5b4bd6","#ef7f45","#0f8a7e","#d9534f","#e0a100","#3b78d8"][i]}"><div class="ico">${m[1]}</div><h3>${m[2]}</h3><p>${m[3]}</p><button class="btn alt" data-go="${m[0]}">Buka</button></div>`).join("");
+$("#kisi").innerHTML=KISI.map((k,i)=>`<tr><td>${i+1}</td><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join("");
+$("#organs").innerHTML=ORGANS.map((o,i)=>`<div class="card organ" data-o="${i}"><h3><button type="button">${i+1}. ${o[0]}</button></h3><div>${o[1]}</div></div>`).join("");
+function selectOrgan(i,scroll){$$(".organ,.org").forEach(e=>e.classList.toggle("sel",e.dataset.o===String(i)));if(scroll)$(`.organ[data-o="${i}"]`).scrollIntoView({block:"nearest"})}
+$$(".org").forEach(e=>e.addEventListener("click",()=>selectOrgan(e.dataset.o,true)));
+$$(".organ").forEach(e=>e.addEventListener("click",()=>selectOrgan(e.dataset.o,false)));
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go)go(b.dataset.go);
+ if(b.dataset.done)mark(b.dataset.done);
+ if(b.hasAttribute("data-print"))window.print();
+ if(b.dataset.lat!==undefined)latStart(+b.dataset.lat);
+});
+$("#btnReset").onclick=function(){
+ if(this.dataset.sure){done={};store.set(KEY+"done",done);progress();latMenu();ujiIntro();delete this.dataset.sure;this.textContent="Hapus progres";$("#resetMsg").textContent="Progres sudah dihapus."}
+ else{this.dataset.sure=1;this.textContent="Ya, hapus progres";$("#resetMsg").textContent="Tekan sekali lagi untuk menghapus."}
+};
+progress();latMenu();ujiIntro();
+</script>
+</body>
+</html>
